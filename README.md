@@ -1,4 +1,4 @@
-# Engine2D (v0.2.0, API ainda NÃO congelada)
+# Engine2D v1.0.0 (API congelada — tag `v1.0.0`)
 
 Camada didática em Python sobre o Pygame, desenvolvida no TCC de Marlon Meneghetti (IFFar - Frederico Westphalen).
 
@@ -7,7 +7,9 @@ Camada didática em Python sobre o Pygame, desenvolvida no TCC de Marlon Meneghe
 ```bash
 pip install -r requirements.txt
 python -m exemplos.piloto                       # aplicação-piloto (menu -> fase de plataforma)
-python -m unittest discover -s tests -t . -v    # testes (49; 3 usam Pygame real e são pulados sem ele)
+python -m unittest discover -s tests -t . -v    # testes (os que usam Pygame real são pulados se ele não estiver instalado)
+python -m jogos.topdown.com_engine.jogo        # Labirinto com a engine
+python -m jogos.topdown.pygame_direto.jogo     # Labirinto em Pygame direto (linha de base)
 ```
 
 ## Exemplo mínimo
@@ -68,9 +70,23 @@ Decisões de projeto (úteis para a banca):
 - **Troca de cena adiada.** `ir_para` vale ao fim do quadro atual. Registrar uma classe cria cena nova a cada entrada (reinicia a fase); registrar uma instância reaproveita o estado.
 - **dt limitado a 50 ms** para evitar saltos quando a janela trava.
 
-## Limitações conhecidas (v0.2.0)
+## Limitações conhecidas (v1.0.0)
 
 - Colisão só retangular e só contra sólidos estáticos (plataformas móveis não carregam o jogador).
 - Entrada só de teclado (sem mouse/gamepad); presses menores que um quadro podem não ser vistos.
 - Sem animação de sprites, tilemap ou partículas.
 - Áudio, desenho e janela não têm teste automatizado sem Pygame real.
+
+## Congelamento da API (v1.0.0)
+
+A API pública está congelada para a avaliação: **não entram comandos novos nem mudanças de assinatura**.
+`tests/test_api_congelada.py` falha se algo mudar. Só correções de defeito são permitidas e devem ser
+registradas em `CORRECOES_POS_CONGELAMENTO.md`. Para instalar como pacote: `pip install -e .`
+
+## Aplicações da avaliação
+
+| Aplicação | Pasta | Situação |
+|---|---|---|
+| Piloto (fora da comparação) | `exemplos/piloto.py` | usado para estabilizar a API |
+| 1. Labirinto (top-down) | `jogos/topdown/` | duas versões prontas; `ESPECIFICACAO.md` e `dados.py` compartilhados |
+| 2. Plataforma | `jogos/plataforma/` | pendente |
