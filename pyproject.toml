@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engine2d"
+version = "1.0.0"
+description = "Camada didática em Python sobre o Pygame (TCC - IFFar Frederico Westphalen)"
+requires-python = ">=3.10"
+dependencies = ["pygame>=2.5"]
+
+[tool.setuptools.packages.find]
+include = ["engine2d*"]

@@ -6,5 +6,5 @@ from .ator import Ator
 from .interface import Texto
 from .nucleo import CenaNaoEncontrada, Jogo
 
-__version__ = "0.2.0"
+__version__ = "1.0.0"
 __all__ = ["Jogo", "Cena", "Ator", "Texto", "Camera", "CenaNaoEncontrada"]

@@ -63,7 +63,7 @@ class Jogo:
             raise TypeError(f"A cena {nome!r} deve ser uma instância de Cena.")
         if self.cena is not None:
             self.cena.ao_sair()
-        nova.engine = self
+        nova.jogo = self
         if nova.camera is None:
             nova.camera = Camera(self.largura, self.altura)
         self.cena = nova

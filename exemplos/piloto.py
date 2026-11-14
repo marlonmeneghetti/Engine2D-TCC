@@ -17,9 +17,9 @@ class Menu(Cena):
         self.adicionar(Texto(280, 320, "Pressione ENTER para jogar", tamanho=32))
 
     def ao_atualizar(self, dt):
-        if self.engine.entrada.acabou_de_pressionar("enter"):
-            self.engine.mochila["moedas"] = 0
-            self.engine.ir_para("fase")
+        if self.jogo.entrada.acabou_de_pressionar("enter"):
+            self.jogo.mochila["moedas"] = 0
+            self.jogo.ir_para("fase")
 
 
 class Fase(Cena):
@@ -39,15 +39,15 @@ class Fase(Cena):
         self.camera.limitar(0, 0, LARGURA_MUNDO, ALTURA_MUNDO)
         self.camera.seguir(self.jogador, suavizacao=8)
 
-        self.adicionar(Texto(10, 10, lambda: f"Moedas: {self.engine.mochila['moedas']}"))
+        self.adicionar(Texto(10, 10, lambda: f"Moedas: {self.jogo.mochila['moedas']}"))
         self.adicionar(Texto(10, 40, "Setas/WASD movem, ESPAÇO salta, ESC volta ao menu", tamanho=22))
 
     def ao_atualizar(self, dt):
         for moeda in self.jogador.encostando_em(self.grupo("moedas")):
             moeda.remover()
-            self.engine.mochila["moedas"] += 1
-        if self.engine.entrada.acabou_de_pressionar("esc"):
-            self.engine.ir_para("menu")
+            self.jogo.mochila["moedas"] += 1
+        if self.jogo.entrada.acabou_de_pressionar("esc"):
+            self.jogo.ir_para("menu")
 
 
 def criar_engine():

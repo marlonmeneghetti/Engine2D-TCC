@@ -30,7 +30,7 @@ class TesteCenas(unittest.TestCase):
 
     def test_cena_inicial_recebe_engine_e_camera(self):
         self.engine.preparar(Menu())
-        self.assertIs(self.engine.cena.engine, self.engine)
+        self.assertIs(self.engine.cena.jogo, self.engine)
         self.assertIsInstance(self.engine.cena.camera, Camera)
 
     def test_troca_acontece_ao_final_do_quadro_sem_encerrar(self):

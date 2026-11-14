@@ -6,7 +6,7 @@ class Cena:
     cor_fundo = None
 
     def __init__(self):
-        self.engine = None
+        self.jogo = None
         self.camera = None
         self.atores = []
         self._grupos = {}
@@ -15,7 +15,7 @@ class Cena:
         """Chamada quando a cena passa a ser a cena atual."""
 
     def ao_sair(self):
-        """Chamada quando a engine troca para outra cena."""
+        """Chamada quando o jogo troca para outra cena."""
 
     def ao_atualizar(self, dt):
         """Gancho para a lógica da cena, executado a cada quadro."""
@@ -51,7 +51,7 @@ class Cena:
             self.camera.atualizar(dt)
 
     def desenhar(self, tela):
-        tela.fill(self.cor_fundo if self.cor_fundo is not None else self.engine.cor_fundo)
+        tela.fill(self.cor_fundo if self.cor_fundo is not None else self.jogo.cor_fundo)
         cx, cy = self.camera.x, self.camera.y
         for ator in sorted((e for e in self.atores if e.visivel), key=lambda e: e.camada):
             ator.desenhar(tela, cx, cy)

@@ -42,14 +42,14 @@ class Ator:
         return self.y + self.altura / 2
 
     @property
-    def engine(self):
-        if self.cena is None or self.cena.engine is None:
+    def jogo(self):
+        if self.cena is None or self.cena.jogo is None:
             raise RuntimeError("O ator precisa ser adicionado a uma cena em execução (cena.adicionar).")
-        return self.cena.engine
+        return self.cena.jogo
 
     @property
     def entrada(self):
-        return self.engine.entrada
+        return self.jogo.entrada
 
     def adicionar_componente(self, componente):
         self.componentes = [c for c in self.componentes if type(c) is not type(componente)]
