@@ -1,0 +1,45 @@
+"""Dados comuns às duas versões do Defesa Espacial (sem lógica de jogo)."""
+
+LARGURA, ALTURA = 800, 600
+TITULO, FPS = "Defesa Espacial", 60
+DT_MAXIMO = 0.05
+
+COR_FUNDO = (15, 15, 30)
+COR_NAVE = (80, 200, 120)
+COR_INIMIGO = (220, 60, 60)
+COR_PROJETIL = (255, 230, 80)
+COR_LINHA = (140, 40, 40)
+COR_TEXTO = (255, 255, 255)
+
+NAVE_LARGURA, NAVE_ALTURA = 48, 24
+NAVE_INICIO = (376, 540)
+VEL_NAVE = 260
+
+PROJETIL_LARGURA, PROJETIL_ALTURA = 6, 16
+VEL_PROJETIL = 420
+INTERVALO_DISPARO = 0.35
+TOLERANCIA_TEMPO = 1e-9
+
+INIMIGO_LARGURA, INIMIGO_ALTURA = 40, 28
+VEL_INIMIGO = 100
+DESCIDA_GRUPO = 24
+LIMITE_ESQUERDO, LIMITE_DIREITO = 20, 780
+FORMACAO = [(60 + 80 * coluna, 60 + 52 * linha)
+            for linha in range(3) for coluna in range(4)]
+
+LINHA_DERROTA = 560
+ALTURA_LINHA = 2
+PONTOS_INIMIGO = 10
+
+# Mensagem, x, y, tamanho. A mesma fonte é usada nas duas versões.
+TEXTOS_MENU = [
+    ("DEFESA ESPACIAL", 180, 200, 64),
+    ("Pressione ENTER para jogar", 240, 320, 32),
+]
+TEXTOS_FIM = [
+    ("ENTER para jogar novamente", 230, 340, 32),
+]
+TEXTOS_GAMEOVER = [("GAME OVER", 250, 200, 64)]
+TEXTOS_VITORIA = [("VOCE VENCEU!", 230, 200, 64)]
+HUD_POSICAO, HUD_TAMANHO = (20, 15), 28
+PONTOS_FINAIS_POSICAO, PONTOS_FINAIS_TAMANHO = (280, 280), 32

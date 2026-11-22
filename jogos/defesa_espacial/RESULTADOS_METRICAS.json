@@ -1,0 +1,32 @@
+{
+  "metodo": "AST: sem linhas em branco, comentarios de linha inteira e docstrings; arquivos .py",
+  "engine2d_infraestrutura": 463,
+  "dados_compartilhados": {
+    "labirinto": 28,
+    "defesa_espacial": 36
+  },
+  "jogos": {
+    "labirinto": {
+      "engine2d": 69,
+      "pygame_direto": 104,
+      "reducao_codigo_especifico_percentual": 33.65
+    },
+    "defesa_espacial": {
+      "engine2d": 98,
+      "pygame_direto": 138,
+      "reducao_codigo_especifico_percentual": 28.99
+    }
+  },
+  "acumulado": {
+    "codigo_especifico_com_engine": 167,
+    "codigo_especifico_pygame_direto": 242,
+    "infraestrutura_mais_jogos_engine": 630,
+    "jogos_pygame_direto": 242,
+    "dados_compartilhados_ambas_opcoes": 64,
+    "custo_total_engine_incluindo_dados": 694,
+    "custo_total_pygame_incluindo_dados": 306,
+    "diferenca_acumulada_incluindo_dados": 388
+  },
+  "exclusoes": "testes, bibliotecas externas, docstrings e comentarios",
+  "status": "Metrica de codigo obtida; verificacao grafica com Pygame real pendente"
+}
