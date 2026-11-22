@@ -3,6 +3,10 @@
 Vale para as duas implementações (Pygame direto e com Engine2D v1.0.0). Medidas, cores, mapa e textos
 estão em `dados.py`. Recursos gráficos: apenas retângulos coloridos e texto (sem imagens nem som).
 
+## Registro de desenvolvimento
+
+As duas implementações descritas nesta especificação contaram com apoio de ferramentas de inteligência artificial durante a implementação e a revisão do código. Esse apoio foi utilizado em ambas as versões para procurar condições mais semelhantes de desenvolvimento, mas não garante, por si só, ausência de vieses. A comparação se baseia nos requisitos e critérios de aceitação comuns e deve registrar essa limitação na documentação do TCC.
+
 ## Cenas e transições
 | De | Evento | Para |
 |---|---|---|

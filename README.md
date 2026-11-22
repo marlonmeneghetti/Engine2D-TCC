@@ -1,92 +1,120 @@
-# Engine2D v1.0.0 (API congelada — tag `v1.0.0`)
+# Engine2D
 
-Camada didática em Python sobre o Pygame, desenvolvida no TCC de Marlon Meneghetti (IFFar - Frederico Westphalen).
+A Engine2D é uma biblioteca em Python construída sobre o Pygame para facilitar algumas tarefas comuns na criação de jogos 2D. Ela faz parte do meu Trabalho de Conclusão de Curso em Ciência da Computação, no IFFar – Campus Frederico Westphalen.
 
-## Como rodar
+**Estado do projeto (novembro de 2026):** a interface pública foi fixada na versão **1.0.0** para permitir a comparação entre jogos. Isso não significa que o TCC esteja concluído. A engine e a aplicação-piloto estão implementadas, assim como as duas versões do primeiro jogo comparativo (Labirinto). O segundo jogo (Defesa Espacial) já possui as duas implementações e testes de lógica, mas ainda faltam a verificação com Pygame real e a validação final das métricas.
+
+## Uso de inteligência artificial no Labirinto
+
+As duas versões do Labirinto — a implementação direta com Pygame e a implementação com a Engine2D — foram desenvolvidas com auxílio de ferramentas de inteligência artificial na escrita, organização e revisão de partes do código. A intenção foi evitar que só uma das versões recebesse esse tipo de apoio.
+
+Essa escolha não torna a comparação automaticamente justa: as ferramentas podem sugerir soluções diferentes para cada implementação. Por isso, a avaliação utiliza a mesma especificação funcional (`jogos/topdown/ESPECIFICACAO.md`), dados compartilhados (`dados.py`), critérios de aceitação e uma contagem que separa o código dos jogos do código da engine. Os resultados do primeiro jogo ainda são parciais. A forma de registrar a assistência de IA e as limitações da metodologia será discutida com o orientador.
+
+## Uso de IA na documentação
+
+Além da assistência utilizada nas implementações do Labirinto, ferramentas de IA ajudaram na revisão e na padronização do texto do TCC 2 e dos documentos de apoio da engine. O objetivo foi organizar informações que já estavam no TCC 1, no código-fonte e nos registros do projeto, melhorar a clareza das explicações e manter uma linguagem acadêmica consistente. A IA não foi usada como fonte para criar dados, funcionalidades ou resultados; as informações técnicas devem ser conferidas com o projeto e permanecem sob responsabilidade do autor.
+
+## O que a engine já oferece
+
+O projeto reúne uma estrutura para criar a janela e executar o jogo, adicionar atores às cenas e associar comportamentos como movimentação em quatro direções, gravidade e salto. Também há colisão retangular com objetos estáticos, leitura do teclado, câmera, reprodução de áudio e textos na tela.
+
+A ideia é que uma pessoa iniciando no desenvolvimento de jogos possa se concentrar primeiro nas regras do jogo, sem precisar recriar o ciclo principal ou a mesma lógica de movimento em toda aplicação. Como o código está dividido em módulos, também é possível consultar como cada recurso funciona.
+
+## Como executar os exemplos
+
+Na pasta do projeto, com o Python instalado, execute:
 
 ```bash
 pip install -r requirements.txt
-python -m exemplos.piloto                       # aplicação-piloto (menu -> fase de plataforma)
-python -m unittest discover -s tests -t . -v    # testes (os que usam Pygame real são pulados se ele não estiver instalado)
-python -m jogos.topdown.com_engine.jogo        # Labirinto com a engine
-python -m jogos.topdown.pygame_direto.jogo     # Labirinto em Pygame direto (linha de base)
+python -m exemplos.piloto
+python -m jogos.topdown.com_engine.jogo
+python -m jogos.topdown.pygame_direto.jogo
+python -m jogos.defesa_espacial.com_engine.jogo
+python -m jogos.defesa_espacial.pygame_direto.jogo
 ```
 
-## Exemplo mínimo
+O primeiro comando instala a dependência. Em seguida, é possível abrir a aplicação-piloto , as duas versões do Labirinto e as duas versões do Defesa Espacial. A execução com janela depende de um ambiente gráfico com Pygame instalado.
+
+Para executar os testes automatizados:
+
+```bash
+python -m unittest discover -s tests -t . -v
+```
+
+Parte dos testes utiliza lógica que funciona sem abrir janela. Os testes que dependem do Pygame podem ser ignorados caso a biblioteca não esteja instalada; por isso, o resultado desses testes não substitui a verificação visual dos jogos.
+
+## Exemplo de uso
+
+O código abaixo abre uma janela com um ator que pode se movimentar usando as setas ou WASD:
 
 ```python
 from engine2d import Jogo, Cena, Ator
 
 class Fase(Cena):
     def ao_entrar(self):
-        self.jogador = self.adicionar(Ator(100, 100, 32, 32, cor=(200, 40, 40)))
+        self.jogador = self.adicionar(
+            Ator(100, 100, 32, 32, cor=(200, 40, 40))
+        )
         self.jogador.andar(velocidade=200)
 
 jogo = Jogo(800, 600, "Meu jogo")
 jogo.iniciar(Fase())
 ```
 
-## API (resumo)
+## Principais comandos
 
-| Quero... | Uso |
+| Tarefa | Comando |
 |---|---|
-| Criar janela e iniciar | `jogo = Jogo(800, 600)`; `jogo.iniciar(CenaInicial())` |
-| Mover em 4 direções | `jogador.andar(velocidade=200, teclas="ambos"\|"setas"\|"wasd"\|dict)` |
-| Plataforma (gravidade + salto) | `jogador.modo_plataforma(gravidade=900, salto=500, velocidade=200)` |
-| Bloquear em sólidos | `jogador.bater_em(cena.grupo("paredes"))` |
-| Detectar contato (moeda, meta) | `jogador.encostando_em(cena.grupo("moedas"))`, `a.colide_com(b)` |
-| Manter dentro de uma área | `jogador.limitar_a(x, y, largura, altura)` |
-| Grupos de atores | `cena.adicionar(e, grupo="paredes")`, `cena.grupo("paredes")` |
-| Trocar de cena | `jogo.adicionar_cena("fase_1", Fase)`; `jogo.ir_para("fase_1")` |
-| Guardar dados entre cenas | `jogo.mochila["pontos"]` |
-| Teclado | `jogo.entrada.pressionada("espaco")`, `.acabou_de_pressionar(...)`, `.acabou_de_soltar(...)` |
-| Câmera | `cena.camera.seguir(jogador, suavizacao=8)`, `cena.camera.limitar(0, 0, L, A)` |
-| Texto | `cena.adicionar(Texto(10, 10, lambda: f"Pontos: {n}"))` |
-| Áudio | `jogo.audio.tocar_efeito("pulo.wav")`, `.tocar_musica("tema.ogg")` |
-| Código próprio | sobrescrever `ao_atualizar(dt)` na Cena ou no Ator |
+| Iniciar o jogo | `Jogo(800, 600)` e `jogo.iniciar(CenaInicial())` |
+| Movimentação em quatro direções | `jogador.andar(velocidade=200)` |
+| Gravidade e salto | `jogador.modo_plataforma(gravidade=900, salto=500)` |
+| Colisão com sólidos | `jogador.bater_em(cena.grupo("paredes"))` |
+| Contato com moedas e inimigos | `jogador.encostando_em(grupo)` ou `a.colide_com(b)` |
+| Limitar área do ator | `jogador.limitar_a(x, y, largura, altura)` |
+| Organizar atores em grupos | `cena.adicionar(ator, grupo="paredes")` |
+| Trocar de cena | `jogo.adicionar_cena("fase_1", Fase)` e `jogo.ir_para("fase_1")` |
+| Guardar informações entre cenas | `jogo.mochila["pontos"]` |
+| Consultar teclado | `jogo.entrada.pressionada("espaco")` |
+| Seguir o jogador com a câmera | `cena.camera.seguir(jogador)` |
+| Mostrar texto | `cena.adicionar(Texto(10, 10, "Olá"))` |
+| Reproduzir áudio | `jogo.audio.tocar_efeito("pulo.wav")` |
 
-## Arquitetura
+Os demais parâmetros e métodos podem ser consultados nos módulos da pasta `engine2d/` e nos exemplos.
 
-```
-engine2d/
-  nucleo.py      Jogo: janela, game loop, cenas          (usa Pygame)
-  cena.py        Cena: atores, grupos, câmera              (lógica pura; desenho delega)
-  ator.py        Ator: dados + atalhos que anexam componentes
-  componente.py  Classe base dos comportamentos
-  movimento.py   Movimento4Direcoes, LimitarA                 (lógica pura)
-  fisica.py      Plataforma2D (gravidade, salto)              (lógica pura)
-  colisao.py     AABB, resolução por eixo, sub-passos         (lógica pura)
-  entrada.py     Teclado em português                         (Pygame só em ler_teclado_pygame)
-  camera.py      Câmera com seguir/limites/suavização         (lógica pura)
-  audio.py       Efeitos e música (ignora se sem áudio)       (usa Pygame)
-  interface.py   Texto                                        (usa Pygame)
-```
+## Organização dos arquivos
 
-Decisões de projeto (úteis para a banca):
+- `engine2d/nucleo.py`: janela, ciclo principal e troca de cenas.
+- `engine2d/cena.py` e `engine2d/ator.py`: organização das cenas e dos objetos do jogo.
+- `engine2d/componente.py`, `movimento.py` e `fisica.py`: comportamentos que podem ser adicionados aos atores.
+- `engine2d/colisao.py`: detecção e resolução de colisões retangulares.
+- `engine2d/entrada.py`: leitura das teclas, com nomes em português.
+- `engine2d/camera.py`, `audio.py` e `interface.py`: câmera, som e textos.
+- `exemplos/piloto.py`: aplicação usada durante o desenvolvimento da API.
+- `jogos/topdown/`: Labirinto nas versões com engine e com Pygame direto.
+- `jogos/defesa_espacial/`: segundo jogo comparativo, especificação, duas implementações e resultados parciais.
+- `scripts/metricas_tcc.py`: contagem reproduzível de código específico, infraestrutura e dados comuns.
+- `tests/`: testes do núcleo, da aplicação-piloto, da API e do Labirinto.
 
-- **Comportamento = Componente.** `jogador.andar(...)` é só um atalho que anexa um `Movimento4Direcoes` ao ator. Assim a API é simples e a implementação é composição, sem hierarquia de herança.
-- **Pygame isolado.** Só `nucleo`, `audio`, `interface`, `Ator.desenhar` e `ler_teclado_pygame` importam Pygame (import tardio). O resto roda e é testado sem janela.
-- **Colisão por eixo + sub-passos.** Move em X, corrige; move em Y, corrige. Deslocamentos grandes são divididos para não atravessar obstáculos finos. Encostar não é sobrepor.
-- **Troca de cena adiada.** `ir_para` vale ao fim do quadro atual. Registrar uma classe cria cena nova a cada entrada (reinicia a fase); registrar uma instância reaproveita o estado.
-- **dt limitado a 50 ms** para evitar saltos quando a janela trava.
+### Algumas escolhas de implementação
 
-## Limitações conhecidas (v1.0.0)
+A movimentação e a física foram separadas em componentes para evitar uma classe de ator diferente para cada situação. Por exemplo, `andar()` adiciona um comportamento de movimento ao ator.
 
-- Colisão só retangular e só contra sólidos estáticos (plataformas móveis não carregam o jogador).
-- Entrada só de teclado (sem mouse/gamepad); presses menores que um quadro podem não ser vistos.
-- Sem animação de sprites, tilemap ou partículas.
-- Áudio, desenho e janela não têm teste automatizado sem Pygame real.
+A colisão é resolvida primeiro no eixo horizontal e depois no vertical. O deslocamento pode ser dividido em passos menores, reduzindo a chance de atravessar obstáculos finos. Por enquanto, esse sistema considera apenas objetos retangulares e sólidos estáticos.
 
-## Congelamento da API (v1.0.0)
+A troca de cenas acontece ao final da atualização do quadro. Essa decisão evita interromper a atualização de uma cena no meio do processamento. O tempo de atualização também é limitado a 50 ms por quadro para evitar deslocamentos excessivos depois de uma pausa.
 
-A API pública está congelada para a avaliação: **não entram comandos novos nem mudanças de assinatura**.
-`tests/test_api_congelada.py` falha se algo mudar. Só correções de defeito são permitidas e devem ser
-registradas em `CORRECOES_POS_CONGELAMENTO.md`. Para instalar como pacote: `pip install -e .`
+## O que ainda falta
 
-## Aplicações da avaliação
+O segundo jogo comparativo foi alterado para Defesa Espacial, para testar mecânicas diferentes da aplicação-piloto de plataforma. As duas versões foram implementadas e os testes de lógica da versão com a engine passaram. A contagem de linhas já pode ser reproduzida com `python -m scripts.metricas_tcc`, mas os dados seguem provisórios até a verificação com Pygame real e a revisão com o orientador.
 
-| Aplicação | Pasta | Situação |
-|---|---|---|
-| Piloto (fora da comparação) | `exemplos/piloto.py` | usado para estabilizar a API |
-| 1. Labirinto (top-down) | `jogos/topdown/` | duas versões prontas; `ESPECIFICACAO.md` e `dados.py` compartilhados |
-| 2. Plataforma | `jogos/plataforma/` | pendente |
+Também falta registrar a execução das duas versões do Labirinto e do Defesa Espacial em um ambiente com Pygame real, incluindo as versões do Python e do Pygame e as verificações manuais. O script de métricas foi criado e será validado com os registros finais da avaliação.
+
+A versão **1.0.0** identifica a API escolhida para a avaliação, não a conclusão do software ou do TCC. Novas funcionalidades, como animação de sprites e mapas de tiles, ficam fora do escopo atual.
+
+Para acompanhar os resultados parciais e as próximas etapas, consulte `ANDAMENTO_TCC2.md`.
+
+## Segundo jogo comparativo — Defesa Espacial
+
+A implementação do Defesa Espacial usa disparos, inimigos em grupo e remoção dinâmica de objetos. A mesma especificação (`jogos/defesa_espacial/ESPECIFICACAO.md`) orienta as duas versões. A IA auxiliou na elaboração da especificação (Claude) e na implementação inicial das duas versões (ChatGPT); ambas as implementações foram feitas no mesmo contexto de assistência, o que é uma possível fonte de viés. A comparação depende de testes e conferência do autor, não apenas da igualdade dos prompts.
+
+Para consultar as verificações ainda necessárias e os resultados provisórios, veja `jogos/defesa_espacial/RELATORIO_JOGO2_TCC.md`.
