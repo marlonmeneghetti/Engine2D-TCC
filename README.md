@@ -33,7 +33,7 @@ python -m jogos.defesa_espacial.com_engine.jogo
 python -m jogos.defesa_espacial.pygame_direto.jogo
 ```
 
-O primeiro comando instala a dependência. Em seguida, é possível abrir a aplicação-piloto , as duas versões do Labirinto e as duas versões do Defesa Espacial. A execução com janela depende de um ambiente gráfico com Pygame instalado.
+O primeiro comando instala a dependência. Em seguida, é possível abrir a aplicação-piloto, as duas versões do Labirinto e as duas versões do Defesa Espacial. A execução com janela depende de um ambiente gráfico com Pygame instalado.
 
 Para executar os testes automatizados:
 
