@@ -72,8 +72,11 @@ class Jogo:
     def iniciar(self, cena_inicial, max_quadros=None):
         """Abre a janela e executa o jogo. `max_quadros` limita a execução (útil em testes)."""
         import pygame
+        from .interface import Texto
 
         pygame.init()
+        # Fontes anteriores podem ficar inválidas depois de pygame.quit().
+        Texto._fontes.clear()
         self.tela = pygame.display.set_mode((self.largura, self.altura))
         pygame.display.set_caption(self.titulo)
         relogio = pygame.time.Clock()
