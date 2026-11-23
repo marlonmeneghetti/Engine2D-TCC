@@ -2,13 +2,13 @@
 
 A Engine2D é uma biblioteca em Python construída sobre o Pygame para facilitar algumas tarefas comuns na criação de jogos 2D. Ela faz parte do meu Trabalho de Conclusão de Curso em Ciência da Computação, no IFFar – Campus Frederico Westphalen.
 
-**Estado do projeto (novembro de 2026):** a interface pública foi fixada na versão **1.0.0** para permitir a comparação entre jogos. Isso não significa que o TCC esteja concluído. A engine e a aplicação-piloto estão implementadas, assim como as duas versões do primeiro jogo comparativo (Labirinto). O segundo jogo (Defesa Espacial) já possui as duas implementações e testes de lógica, mas ainda faltam a verificação com Pygame real e a validação final das métricas.
+**Estado do projeto (23/11/2026):** a interface pública foi fixada na versão **1.0.0** para permitir a comparação entre jogos. A aplicação-piloto, o Labirinto e o Defesa Espacial possuem implementações executáveis. Após a correção interna C01, o reteste no Windows (Python 3.11.0, Pygame 2.6.1) registrou **125 testes principais, 16 casos-limite e um teste de regressão aprovados, sem falhas nem ignorados**. A API pública não foi ampliada. Foram geradas 16 capturas automáticas das cenas; a documentação acadêmica continua sujeita a revisão final e a evidência visual de jogabilidade manual é distinta dessas capturas.
 
 ## Uso de inteligência artificial no Labirinto
 
 As duas versões do Labirinto — a implementação direta com Pygame e a implementação com a Engine2D — foram desenvolvidas com auxílio de ferramentas de inteligência artificial na escrita, organização e revisão de partes do código. A intenção foi evitar que só uma das versões recebesse esse tipo de apoio.
 
-Essa escolha não torna a comparação automaticamente justa: as ferramentas podem sugerir soluções diferentes para cada implementação. Por isso, a avaliação utiliza a mesma especificação funcional (`jogos/topdown/ESPECIFICACAO.md`), dados compartilhados (`dados.py`), critérios de aceitação e uma contagem que separa o código dos jogos do código da engine. Os resultados do primeiro jogo ainda são parciais. A forma de registrar a assistência de IA e as limitações da metodologia será discutida com o orientador.
+Essa escolha não torna a comparação automaticamente justa: as ferramentas podem sugerir soluções diferentes para cada implementação. Por isso, a avaliação utiliza a mesma especificação funcional (`jogos/topdown/ESPECIFICACAO.md`), dados compartilhados (`dados.py`), critérios de aceitação e uma contagem que separa o código dos jogos do código da engine. Os resultados são apresentados com as limitações metodológicas no TCC; os testes confirmam os requisitos avaliados, mas não provam imparcialidade ou superioridade geral.
 
 ## Uso de IA na documentação
 
@@ -105,9 +105,9 @@ A troca de cenas acontece ao final da atualização do quadro. Essa decisão evi
 
 ## O que ainda falta
 
-O segundo jogo comparativo foi alterado para Defesa Espacial, para testar mecânicas diferentes da aplicação-piloto de plataforma. As duas versões foram implementadas e os testes de lógica da versão com a engine passaram. A contagem de linhas já pode ser reproduzida com `python -m scripts.metricas_tcc`, mas os dados seguem provisórios até a verificação com Pygame real e a revisão com o orientador.
+O segundo jogo comparativo é o Defesa Espacial, escolhido para testar mecânicas diferentes da aplicação-piloto de plataforma. As duas versões passaram pelos testes automatizados registrados no Windows, além dos casos-limite e da regressão C01. A contagem de linhas pode ser reproduzida com `python -m scripts.metricas_tcc`; os dados descrevem os jogos avaliados e o custo inicial da engine, não sua qualidade geral.
 
-Também falta registrar a execução das duas versões do Labirinto e do Defesa Espacial em um ambiente com Pygame real, incluindo as versões do Python e do Pygame e as verificações manuais. O script de métricas foi criado e será validado com os registros finais da avaliação.
+O autor confirmou a execução manual das duas versões do Defesa Espacial em Windows, com sete comportamentos aprovados; ver `jogos/defesa_espacial/VALIDACAO_MANUAL.md`. O registro automatizado posterior identifica ambiente, métricas, testes e telas geradas pelo Pygame real. As capturas automáticas são imagens de cenas preparadas, não fotografias de partidas jogadas manualmente.
 
 A versão **1.0.0** identifica a API escolhida para a avaliação, não a conclusão do software ou do TCC. Novas funcionalidades, como animação de sprites e mapas de tiles, ficam fora do escopo atual.
 
@@ -117,4 +117,4 @@ Para acompanhar os resultados parciais e as próximas etapas, consulte `ANDAMENT
 
 A implementação do Defesa Espacial usa disparos, inimigos em grupo e remoção dinâmica de objetos. A mesma especificação (`jogos/defesa_espacial/ESPECIFICACAO.md`) orienta as duas versões. A IA auxiliou na elaboração da especificação (Claude) e na implementação inicial das duas versões (ChatGPT); ambas as implementações foram feitas no mesmo contexto de assistência, o que é uma possível fonte de viés. A comparação depende de testes e conferência do autor, não apenas da igualdade dos prompts.
 
-Para consultar as verificações ainda necessárias e os resultados provisórios, veja `jogos/defesa_espacial/RELATORIO_JOGO2_TCC.md`.
+Os resultados e as limitações da avaliação estão descritos em `jogos/defesa_espacial/RELATORIO_JOGO2_TCC.md` e no relatório de evidências de 23/11/2026.

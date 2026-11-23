@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 *.egg-info/
+
+# Evidências e arquivos gerados pela coleta (distribuídos separadamente)
+/evidencias_tcc2/
+/REGISTRO_TEMPO_ERROS.csv

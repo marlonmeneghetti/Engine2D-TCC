@@ -1,6 +1,6 @@
 # Relatório de desenvolvimento — Jogo 2: Defesa Espacial
 
-**Estado:** implementação inicial das duas versões concluída; validação com Pygame real pendente. Texto de apoio para os capítulos de desenvolvimento e resultados do TCC 2.
+**Estado:** duas versões implementadas; sete verificações manuais do autor aprovadas em ambas no Windows. Restam testes automatizados com Pygame real e outras conferências. Texto de apoio para o TCC 2.
 
 ## 1. Justificativa da escolha
 
@@ -32,7 +32,7 @@ Foram escritos 22 testes sem janela para os comportamentos principais, com adapt
 
 Para revisar a lógica básica da versão direta, foi usado provisoriamente um objeto de simulação para as teclas e retângulos do Pygame. Esse diagnóstico passou nos 23 casos direcionados, mas **não é teste com Pygame real**, não comprova renderização e não integra a contagem oficial acima.
 
-Os testes manuais de abertura de janela, aparência, leitura de teclado em execução real, taxa de quadros, saída do programa e textos de fim de partida ainda precisam ser registrados pelo autor no computador com Pygame instalado.
+O autor executou posteriormente as duas versões em Windows e relatou sete verificações manuais aprovadas em cada uma: movimento com A/D e setas, disparos repetidos com ESPAÇO, dez pontos por inimigo, vitória ao eliminar todos, derrota ao alcançar a linha inferior, reinício com ENTER e pontuação zerada e retorno ao menu com ESC. Esses resultados constam em `VALIDACAO_MANUAL.md` e são independentes da suíte automatizada. Ainda faltam versões exatas do ambiente, evidências gráficas, medição de FPS e testes de limites e fronteiras.
 
 ## 6. Métricas de código
 
@@ -46,7 +46,7 @@ A contagem foi realizada por `scripts/metricas_tcc.py`, que usa a árvore sintá
 
 A engine possui 463 LOC, enquanto os arquivos de dados comuns somam 64 LOC. Ao contabilizar o código da engine, a economia de linhas dentro de duas aplicações não compensa o custo inicial: infraestrutura e jogos com engine somam 630 LOC, contra 242 LOC das aplicações diretas. Com os dados comuns incluídos em ambos, os totais passam a 694 e 306 LOC, respectivamente.
 
-A comparação não permite afirmar que uma abordagem produz código de maior qualidade, que o desenvolvimento foi mais rápido ou que usuários aprenderiam melhor. Os valores descritos são provisórios até a validação gráfica e a revisão dos resultados.
+A comparação não permite afirmar que uma abordagem produz código de maior qualidade, que o desenvolvimento foi mais rápido ou que usuários aprenderiam melhor. Os valores descritos são provisórios até a execução documentada dos testes restantes com Pygame real e a revisão dos resultados; as verificações manuais já relatadas não equivalem à execução completa da suíte automatizada.
 
 ## 7. Reutilização e limitações
 
@@ -62,4 +62,9 @@ A assistência também foi utilizada para revisar o texto explicativo. A verific
 
 ## 9. Próximas etapas
 
-Instalar e executar Pygame real, documentar evidências das telas e dos testes manuais, comparar as implementações quadro a quadro e revisar possíveis divergências de bordas de colisão. Depois, confirmar com o orientador o novo gênero do segundo jogo e atualizar a seção de resultados do TCC 2.
+Registrar as versões de Python/Pygame do computador Windows e evidências das telas, executar a suíte automatizada com Pygame real, comparar as implementações quadro a quadro e revisar possíveis divergências de bordas de colisão. Depois, confirmar com o orientador o novo gênero do segundo jogo e atualizar a seção de resultados do TCC 2.
+
+
+## Atualização da validação — 23/11/2026
+
+O autor executou a coleta com **Pygame 2.6.1 e Python 3.11.0 no Windows**. A suíte original passou com 125/125 testes, os casos-limite com 16/16 e a regressão da C01 com 1/1; zero falhas, erros e ignorados. As capturas geradas automaticamente são cenas preparadas e devem ser diferenciadas das verificações manuais de jogabilidade. Consulte `ANDAMENTO_TCC2.md` e `RESULTADO_WINDOWS_20261123.md` para o relatório consolidado. Os resultados anteriores presentes neste arquivo permanecem como histórico, não como situação atual.

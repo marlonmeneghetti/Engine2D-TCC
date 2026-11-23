@@ -23,7 +23,7 @@ Para recalcular as métricas:
 python -m scripts.metricas_tcc --json jogos/defesa_espacial/RESULTADOS_METRICAS.json
 ```
 
-## Checklist manual (preencher nas duas versões)
+## Checklist manual detalhado (a completar nas duas versões)
 
 - [ ] Janela de 800 × 600, título e cores correspondem à especificação (CA29).
 - [ ] Menu aparece e ENTER inicia a partida.
@@ -42,4 +42,9 @@ python -m scripts.metricas_tcc --json jogos/defesa_espacial/RESULTADOS_METRICAS.
 
 **Registrar:** data, Windows/Linux/macOS, versão do Python, versão do Pygame, resultados dos testes, eventuais erros e capturas de tela das duas versões. Não marque itens como realizados sem executá-los.
 
-**Limitação:** o ambiente usado para preparar este pacote não tinha Pygame instalado e não permitiu obter dependências pela rede. Por isso, a verificação gráfica e parte dos testes ficaram pendentes. O teste com simulação temporária de `pygame.Rect` não substitui Pygame real.
+**Situação atual:** o ambiente usado para preparar o código não tinha Pygame instalado. Posteriormente, o autor instalou as dependências no Windows e informou a execução bem-sucedida das duas versões. Sete comportamentos foram confirmados manualmente e constam em `VALIDACAO_MANUAL.md`. Essa informação não significa que todos os critérios e testes automatizados tenham sido concluídos. A simulação temporária de `pygame.Rect` não substitui os testes reais.
+
+
+## Atualização da validação — 23/11/2026
+
+O autor executou a coleta com **Pygame 2.6.1 e Python 3.11.0 no Windows**. A suíte original passou com 125/125 testes, os casos-limite com 16/16 e a regressão da C01 com 1/1; zero falhas, erros e ignorados. As capturas geradas automaticamente são cenas preparadas e devem ser diferenciadas das verificações manuais de jogabilidade. Consulte `ANDAMENTO_TCC2.md` e `RESULTADO_WINDOWS_20261123.md` para o relatório consolidado. Os resultados anteriores presentes neste arquivo permanecem como histórico, não como situação atual.

@@ -1,58 +1,46 @@
-# Engine2D — andamento do TCC 2
+# Estado da Engine2D e da avaliação técnica — 23/11/2026
 
-Este arquivo registra o estado parcial do projeto em 21 de novembro de 2026. A API está fixada na versão 1.0.0 para os experimentos; isso **não** significa que o TCC esteja finalizado.
+## Escopo concluído
 
-## Trabalho desenvolvido
+A Engine2D utiliza Python/Pygame com API pública congelada na tag `v1.0.0`. A aplicação-piloto foi usada no desenvolvimento; os dois jogos comparativos são **Labirinto** e **Defesa Espacial**, cada um implementado em Pygame direto e com Engine2D. Há especificações e critérios de aceitação, testes automatizados, capturas técnicas de tela e script de métricas.
 
-- Engine2D em Python/Pygame com módulos de cenas, atores, entrada, movimentação, física de plataforma, colisões, câmera, áudio e texto.
-- Aplicação-piloto de plataforma, utilizada no desenvolvimento da API.
-- Primeiro jogo comparativo: **Labirinto** em Pygame direto e com Engine2D.
-- Segundo jogo comparativo: **Defesa Espacial** nas mesmas duas condições, com disparos, inimigos em formação e telas de encerramento.
-- Especificações funcionais e critérios de aceitação para os dois jogos.
-- Script `scripts/metricas_tcc.py` para contabilizar código específico, infraestrutura e arquivos de dados comuns separadamente.
+## Testes registrados com Pygame real
 
-O segundo jogo substituiu a proposta inicial de plataforma por apresentar características diferentes da aplicação-piloto. Essa alteração deverá ser confirmada pelo orientador antes da versão final do texto.
+O reteste informado pelo autor e comprovado pelos logs de 23/11/2026, 00h07 (-03:00), foi feito em **Windows, Python 3.11.0, Pygame 2.6.1**:
 
-## Uso de inteligência artificial
+| Conjunto | Executados | Aprovados | Erros | Falhas | Ignorados |
+|---|---:|---:|---:|---:|---:|
+| Suíte original | 125 | 125 | 0 | 0 | 0 |
+| Casos-limite adicionais | 16 | 16 | 0 | 0 | 0 |
+| Regressão C01 (fontes) | 1 | 1 | 0 | 0 | 0 |
+| **Total** | **142** | **142** | **0** | **0** | **0** |
 
-O Claude auxiliou na elaboração da especificação do Defesa Espacial e na análise de compatibilidade com a API. A implementação inicial das duas versões deste jogo, os testes e o script de métricas receberam assistência do ChatGPT. Não foram solicitadas otimizações para diminuir artificialmente as linhas de uma das versões. Como ambas foram implementadas no mesmo contexto de assistência, isso constitui uma limitação metodológica que deve ser explicitada.
+Em uma etapa anterior, sem Pygame instalado, 42 testes haviam sido ignorados. Em 22/11 a suíte Windows registrou um erro gráfico; a correção C01 foi implementada e retestada em 23/11, quando não houve falha. O teste de API congelada também passou. O Git não estava instalado ou acessível na coleta do Windows; por isso aquela execução não registrou o commit, mas os hashes dos arquivos foram conferidos posteriormente. Os registros do histórico Git estão no repositório que acompanha este pacote.
 
-O Labirinto também contou com auxílio de IA nas duas versões. Na documentação do TCC, ferramentas de IA foram utilizadas para revisar a redação, organizar informações e padronizar a apresentação. As decisões e os resultados técnicos precisam ser compreendidos, conferidos e assumidos pelo autor.
+## Métricas reproduzíveis
 
-## Estado dos testes
+| Jogo | Engine2D (código específico) | Pygame direto | Redução |
+|---|---:|---:|---:|
+| Labirinto | 69 | 104 | 33,65% |
+| Defesa Espacial | 98 | 138 | 28,99% |
+| **Total** | **167** | **242** | **30,99%** |
 
-| Grupo | Testes executados e aprovados | Não executados |
-|---|---:|---:|
-| Engine2D, piloto e Labirinto (testes anteriores) | 61 | 19 |
-| Defesa Espacial — versão Engine2D, sem janela | 22 | 0 |
-| Defesa Espacial — versão Pygame direto | 0 | 22 |
-| Defesa Espacial — equivalência entre versões | 0 | 1 |
-| **Total da suíte de testes** | **83** | **42** |
+O código interno da engine possui **465 LOC após a C01**, conforme o critério adotado no script `scripts/metricas_tcc.py` (a versão original possuía 463). Os dois arquivos compartilhados `dados.py` somam **64 LOC**, contabilizados em separado. O custo acumulado com engine e dados é **696 LOC**, e o custo das versões diretas com dados é **306 LOC**. A economia de 75 LOC específicas dos jogos **não compensou** o custo de criar a infraestrutura nas duas aplicações.
 
-As verificações pendentes dependem de Pygame real. Uma simulação isolada de parte da API de Pygame (teclado e `Rect`) foi usada apenas como diagnóstico do jogo direto; **ela não substitui a execução com a biblioteca real**. A execução visual das duas versões ainda não foi registrada.
+Para reproduzir: `python -m scripts.metricas_tcc`.
 
-## Contagem de código — resultados provisórios
+## Uso de IA
 
-| Item | Código específico com Engine2D | Pygame direto |
-|---|---:|---:|
-| Labirinto | 69 | 104 |
-| Defesa Espacial | 98 | 138 |
-| **Soma dos dois jogos** | **167** | **242** |
+Claude auxiliou na construção anterior do projeto e na especificação do Defesa Espacial; ChatGPT auxiliou nas duas implementações do Defesa Espacial, nos testes, na correção C01, na análise das evidências e na revisão da documentação. As duas versões do Labirinto também receberam assistência de IA. O uso de IA é declarado como fator metodológico que pode afetar a comparação. O registro dos commits preserva as identidades configuradas nos ambientes de assistência, não comprova autoria intelectual.
 
-A infraestrutura Engine2D tem 463 linhas pela regra de contagem adotada, e os dois arquivos `dados.py` somam 64 linhas, compartilhadas entre as duas abordagens. Incluindo infraestrutura, jogos e dados, os totais são 694 linhas na abordagem com engine e 306 na abordagem Pygame direto, diferença de 388 linhas. A economia de código específico observada nos dois jogos **não compensou** o investimento inicial na implementação da engine dentro do conjunto avaliado. Isso é uma constatação quantitativa provisória, não uma avaliação de qualidade, tempo ou dificuldade de desenvolvimento.
+## Evidências e limitações
 
-Os números podem ser reproduzidos com:
+- Foram produzidas **16 capturas automáticas de cenas com o renderizador do Pygame real**; são cenas preparadas por script e não substituem capturas manuais feitas durante uma partida.
+- O autor relatou **sete verificações manuais aprovadas** em cada versão do Defesa Espacial. Não há filmagem integral ou capturas manuais dos percursos de vitória e derrota neste pacote.
+- Os critérios de LOC e equivalência são reproduzíveis pelos scripts e testes presentes, mas as conclusões não podem ser generalizadas para todos os jogos ou para outros desenvolvedores.
+- **Tempo de desenvolvimento e quantidade de erros históricos não foram medidos de forma controlada** e não devem ser reconstruídos por estimativa. Há um registrador para futuras atividades (`python -m scripts.registrar_sessao_tcc`).
+- A tag `v1.0.0` não foi modificada; a correção posterior C01 tem registro e referência de manutenção separados.
 
-```bash
-python -m scripts.metricas_tcc
-```
+## Material suplementar
 
-## Etapas pendentes
-
-1. Instalar o Pygame e executar os dois jogos do Defensa Espacial, conferindo janela, controles, HUD, aparência, vitória e derrota.
-2. Executar novamente todos os testes automatizados com Pygame real; registrar versões de Python/Pygame, sistema operacional e resultados.
-3. Revisar a equivalência das implementações, especialmente perto dos limites de colisão.
-4. Confirmar com o professor Igor a troca do segundo jogo e as limitações relacionadas à assistência de IA.
-5. Conferir a matriz de reutilização, consolidar os resultados e atualizar o TCC 2. Tempo de implementação e erros não foram medidos de maneira controlada e não devem ser estimados retrospectivamente.
-
-A documentação detalhada do segundo jogo está em `jogos/defesa_espacial/RELATORIO_JOGO2_TCC.md`.
+As especificações dos jogos, os testes de aceite, os scripts de coleta e os relatórios auxiliares constituem material complementar à redação do TCC, que permanece limitada a 20 páginas. O jogo Defesa Espacial foi mantido como a segunda aplicação da avaliação.
