@@ -85,7 +85,7 @@ def calcular():
             "diferenca_acumulada_incluindo_dados": engine + total_engine_jogos - total_direto,
         },
         "exclusoes": "testes, bibliotecas externas, docstrings e comentarios",
-        "status": "Metrica de codigo obtida; verificacao grafica com Pygame real pendente",
+        "status": "Contagem de linhas reproduzida; resultados dos testes e renderizacao em RESULTADO_WINDOWS_20261123.md",
     }
 
 
