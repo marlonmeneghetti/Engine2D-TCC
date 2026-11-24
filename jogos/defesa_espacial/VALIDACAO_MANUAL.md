@@ -18,16 +18,15 @@
 
 - Sistema informado: Windows.
 - As duas versões do jogo foram abertas e jogadas pelo autor usando Pygame instalado.
-- Versões exatas de Python e Pygame: **ainda não registradas**.
+- No reteste automatizado posterior, o ambiente foi registrado como **Python 3.11.0 e Pygame 2.6.1**; não se deve presumir que as verificações manuais anteriores tenham sido feitas nas mesmas versões.
 - Data exata e duração da sessão, commit, capturas e registros de console: **ainda não documentados**.
 - A checagem confirma repetição do disparo, mas **não mede** o intervalo de 0,35 segundo.
 - O retorno a zero pontos no reinício foi observado; os demais detalhes do estado inicial precisam de conferência própria.
 
-## O que ainda precisa ser verificado
+## Evidências posteriores e limites
 
-- Executar e guardar a saída da suíte de testes automatizados com Pygame real nas duas versões, incluindo o teste diferencial.
-- Conferir critérios não cobertos nas sete observações: dimensões e FPS reais, deslocamentos com tolerâncias, remoção de projéteis nas bordas, colisões nas fronteiras, posição e estado completos após reinício, fechamento da janela e textos exatos.
-- Guardar evidências visuais de menu, jogo, vitória e derrota nas duas versões.
-- Completar as informações sobre o ambiente usado e confirmar com o orientador a substituição do segundo jogo.
+Em 23/11/2026, a suíte original, os casos-limite e a regressão C01 foram executados com Pygame real no Windows, totalizando **142 testes aprovados e nenhum erro ou teste ignorado**. O resultado está em `../../RESULTADO_WINDOWS_20261123.md`, e os logs originais encontram-se em `../../evidencias_tcc2/WINDOWS_20261123_000748/`.
 
-Não marcar itens pendentes como aprovados por inferência. O resultado manual é relevante para o TCC, mas não substitui os testes automatizados previstos na especificação.
+As 16 capturas automáticas comprovam a renderização de cenas preparadas pelo script, mas não substituem capturas de partidas controladas manualmente. O registro de 24/11/2026 da sessão de 4,858 minutos (zero erros observados) também não representa o tempo original de desenvolvimento.
+
+O relato dos sete testes manuais permanece como uma evidência separada, sem que sejam considerados automaticamente aprovados os itens de inspeção visual não observados.

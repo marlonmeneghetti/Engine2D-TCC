@@ -1,6 +1,6 @@
 # Matriz de reutilização de módulos — dois jogos comparativos
 
-Registro derivado da inspeção dos códigos. **Reutilizado** significa que o módulo participa da execução do jogo sem modificações da versão 1.0.0. A confirmação final depende da execução com Pygame real.
+Registro derivado da inspeção dos códigos. **Reutilizado** significa que o módulo participa da execução do jogo sem modificações da versão 1.0.0. A execução com Pygame real foi registrada em 23/11/2026 (142 testes aprovados).
 
 | Módulo | Labirinto | Defesa Espacial | Observação |
 |---|---|---|---|
@@ -16,4 +16,4 @@ Registro derivado da inspeção dos códigos. **Reutilizado** significa que o m�
 | `camera.py` | Não usada ativamente | Não usada ativamente | Cada cena recebe câmera padrão, mas nenhuma a movimenta |
 | `audio.py` | Não usado | Não usado | Áudio disponível, mas não solicitado |
 
-O arquivo `engine2d/` corresponde ao código da versão 1.0.0. Nenhum desses módulos foi alterado para criar o Defesa Espacial. A matriz não mede desempenho nem qualidade do código.
+Os módulos foram usados no desenvolvimento dos jogos sem alterações específicas para favorecê-los. Após a conclusão das implementações, a correção interna C01 modificou `nucleo.py` para reparar um defeito de reinicialização de fontes, sem alterar a API pública; a tag `v1.0.0` foi preservada. A matriz não mede desempenho nem qualidade do código.

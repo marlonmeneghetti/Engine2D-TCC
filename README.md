@@ -91,7 +91,7 @@ Os demais parâmetros e métodos podem ser consultados nos módulos da pasta `en
 - `engine2d/camera.py`, `audio.py` e `interface.py`: câmera, som e textos.
 - `exemplos/piloto.py`: aplicação usada durante o desenvolvimento da API.
 - `jogos/topdown/`: Labirinto nas versões com engine e com Pygame direto.
-- `jogos/defesa_espacial/`: segundo jogo comparativo, especificação, duas implementações e resultados parciais.
+- `jogos/defesa_espacial/`: segundo jogo comparativo, especificação, duas implementações e relatórios de testes.
 - `scripts/metricas_tcc.py`: contagem reproduzível de código específico, infraestrutura e dados comuns.
 - `tests/`: testes do núcleo, da aplicação-piloto, da API e do Labirinto.
 
@@ -103,7 +103,7 @@ A colisão é resolvida primeiro no eixo horizontal e depois no vertical. O desl
 
 A troca de cenas acontece ao final da atualização do quadro. Essa decisão evita interromper a atualização de uma cena no meio do processamento. O tempo de atualização também é limitado a 50 ms por quadro para evitar deslocamentos excessivos depois de uma pausa.
 
-## O que ainda falta
+## Estado da avaliação e limitações
 
 O segundo jogo comparativo é o Defesa Espacial, escolhido para testar mecânicas diferentes da aplicação-piloto de plataforma. As duas versões passaram pelos testes automatizados registrados no Windows, além dos casos-limite e da regressão C01. A contagem de linhas pode ser reproduzida com `python -m scripts.metricas_tcc`; os dados descrevem os jogos avaliados e o custo inicial da engine, não sua qualidade geral.
 
@@ -111,7 +111,7 @@ O autor confirmou a execução manual das duas versões do Defesa Espacial em Wi
 
 A versão **1.0.0** identifica a API escolhida para a avaliação, não a conclusão do software ou do TCC. Novas funcionalidades, como animação de sprites e mapas de tiles, ficam fora do escopo atual.
 
-Para acompanhar os resultados parciais e as próximas etapas, consulte `ANDAMENTO_TCC2.md`.
+Para acompanhar as métricas e as evidências verificadas, consulte `ANDAMENTO_TCC2.md` e `RESULTADO_WINDOWS_20261123.md`.
 
 ## Segundo jogo comparativo — Defesa Espacial
 

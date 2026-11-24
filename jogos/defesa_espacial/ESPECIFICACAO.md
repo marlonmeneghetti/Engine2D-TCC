@@ -2,7 +2,7 @@
 
 | Item | Valor |
 |---|---|
-| Situação | **Especificação adotada para implementação inicial. Verificação com Pygame real pendente.** |
+| Situação | **Especificação adotada nas duas implementações; execução automatizada com Pygame real registrada em 23/11/2026.** |
 | Data da proposta | 21/11/2026 |
 | API de referência | Engine2D **1.0.0** (tag `v1.0.0`; `engine2d/` idêntico à tag no estado analisado) |
 | Vale para | A versão com Engine2D e a versão com Pygame direto, sem diferenças de regras |

@@ -1,6 +1,6 @@
-# Próxima validação no Windows — correção C01
+# Procedimento histórico de reteste no Windows — correção C01
 
-Os logs originais de `WINDOWS_20261122_235159.zip` registraram **124 testes aprovados, um erro e nenhum teste ignorado** na suíte de 125 testes. Os **16 casos-limite foram aprovados**. A correção C01 foi adicionada após essa execução e ainda não pode ser declarada aprovada com Pygame real.
+Os logs originais de `WINDOWS_20261122_235159.zip` registraram **124 testes aprovados, um erro e nenhum teste ignorado** na suíte de 125 testes. Os **16 casos-limite foram aprovados**. A correção C01 foi adicionada após essa execução e **foi aprovada no reteste com Pygame real realizado em 23/11/2026** (125/125 na suíte principal, 16/16 casos-limite e 1/1 regressão, sem erros ou ignorados). As instruções abaixo foram preservadas como procedimento reproduzível.
 
 ## Procedimento
 

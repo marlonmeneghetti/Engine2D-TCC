@@ -44,3 +44,7 @@ Claude auxiliou na construção anterior do projeto e na especificação do Defe
 ## Material suplementar
 
 As especificações dos jogos, os testes de aceite, os scripts de coleta e os relatórios auxiliares constituem material complementar à redação do TCC, que permanece limitada a 20 páginas. O jogo Defesa Espacial foi mantido como a segunda aplicação da avaliação.
+
+## Registro complementar em 24/11/2026
+
+O autor enviou um CSV de sessão de verificação manual posterior ao desenvolvimento, com duração ativa de **4,858 minutos**, nenhuma pausa e **zero erros distintos observados**. A atividade foi registrada como “Verificação manual dos casos-limite do Defesa Espacial” e não mede o tempo original de programação dos jogos. Fonte: `evidencias_tcc2/REGISTRO_SESSOES_CONTROLADAS.csv`.

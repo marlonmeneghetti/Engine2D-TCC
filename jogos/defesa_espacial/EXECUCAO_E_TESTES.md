@@ -23,7 +23,7 @@ Para recalcular as métricas:
 python -m scripts.metricas_tcc --json jogos/defesa_espacial/RESULTADOS_METRICAS.json
 ```
 
-## Checklist manual detalhado (a completar nas duas versões)
+## Checklist para inspeções manuais complementares (não confundir com os testes automatizados)
 
 - [ ] Janela de 800 × 600, título e cores correspondem à especificação (CA29).
 - [ ] Menu aparece e ENTER inicia a partida.
@@ -42,9 +42,4 @@ python -m scripts.metricas_tcc --json jogos/defesa_espacial/RESULTADOS_METRICAS.
 
 **Registrar:** data, Windows/Linux/macOS, versão do Python, versão do Pygame, resultados dos testes, eventuais erros e capturas de tela das duas versões. Não marque itens como realizados sem executá-los.
 
-**Situação atual:** o ambiente usado para preparar o código não tinha Pygame instalado. Posteriormente, o autor instalou as dependências no Windows e informou a execução bem-sucedida das duas versões. Sete comportamentos foram confirmados manualmente e constam em `VALIDACAO_MANUAL.md`. Essa informação não significa que todos os critérios e testes automatizados tenham sido concluídos. A simulação temporária de `pygame.Rect` não substitui os testes reais.
-
-
-## Atualização da validação — 23/11/2026
-
-O autor executou a coleta com **Pygame 2.6.1 e Python 3.11.0 no Windows**. A suíte original passou com 125/125 testes, os casos-limite com 16/16 e a regressão da C01 com 1/1; zero falhas, erros e ignorados. As capturas geradas automaticamente são cenas preparadas e devem ser diferenciadas das verificações manuais de jogabilidade. Consulte `ANDAMENTO_TCC2.md` e `RESULTADO_WINDOWS_20261123.md` para o relatório consolidado. Os resultados anteriores presentes neste arquivo permanecem como histórico, não como situação atual.
+**Situação atual (24/11/2026):** o autor relatou sete verificações manuais aprovadas em cada versão. O reteste com Pygame real realizado em Windows (Python 3.11.0, Pygame 2.6.1) registrou 125 testes principais, 16 casos-limite e um teste de regressão da correção C01 aprovados. As 16 capturas automáticas de cenas estão no pacote de evidências. Itens adicionais de inspeção manual devem continuar sem marcação até a observação direta.

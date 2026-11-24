@@ -1,12 +1,12 @@
 # Relatório de desenvolvimento — Jogo 2: Defesa Espacial
 
-**Estado:** duas versões implementadas; sete verificações manuais do autor aprovadas em ambas no Windows. Restam testes automatizados com Pygame real e outras conferências. Texto de apoio para o TCC 2.
+**Estado (24/11/2026):** duas versões implementadas; sete verificações manuais relatadas como aprovadas em ambas e reteste registrado no Windows com 142 testes automatizados aprovados. Este relatório complementa o TCC 2.
 
 ## 1. Justificativa da escolha
 
 O segundo jogo comparativo foi alterado de plataforma para nave espacial. A aplicação-piloto já utiliza movimentação lateral, gravidade, salto e câmera. O Labirinto trabalha principalmente com exploração de um cenário estático, colisão com paredes e coleta de moedas. O Defesa Espacial exige a criação e remoção de projéteis, controle do tempo entre disparos, movimentação coletiva de inimigos e detecção de impactos entre objetos móveis. O novo conjunto de regras permite observar quais partes da engine são reutilizáveis fora do cenário usado para estabilizar a API.
 
-Essa mudança deve ser comunicada ao orientador, pois altera o planejamento inicialmente previsto no TCC 1.
+A mudança em relação à proposta inicial de plataforma foi registrada como decisão de escopo, para avaliar mecânicas diferentes do piloto.
 
 ## 2. Especificação funcional
 
@@ -28,11 +28,11 @@ Em ambas as versões, as posições são mantidas como números de ponto flutuan
 
 ## 5. Testes e verificação
 
-Foram escritos 22 testes sem janela para os comportamentos principais, com adaptadores para as duas implementações, além de um teste diferencial de sequência de comandos. Na execução deste ambiente, os **22 testes da versão Engine2D passaram**. Os 22 testes da versão direta e o diferencial foram ignorados porque a biblioteca Pygame não está instalada. O restante da suíte, já existente no projeto, manteve seus resultados: ao todo, 83 testes passaram e 42 ficaram sem execução.
+A primeira avaliação sem Pygame instalado permitiu executar parte da lógica: 83 testes aprovados e 42 ignorados. Esse resultado foi preliminar. A coleta enviada pelo autor, realizada em **Windows, Python 3.11.0 e Pygame 2.6.1 em 23/11/2026**, registrou **125/125 testes da suíte original**, **16/16 testes adicionais de casos-limite** e **1/1 teste de regressão C01**, com **zero falhas, erros e ignorados**.
 
-Para revisar a lógica básica da versão direta, foi usado provisoriamente um objeto de simulação para as teclas e retângulos do Pygame. Esse diagnóstico passou nos 23 casos direcionados, mas **não é teste com Pygame real**, não comprova renderização e não integra a contagem oficial acima.
+O autor também relatou sete comportamentos observados em ambas as versões: movimentação, disparos, pontuação, vitória, derrota, reinício e retorno ao menu. São verificações manuais, distintas dos testes automatizados. A coleta produziu 16 capturas de cenas preparadas usando Pygame real; elas não demonstram uma partida completa jogada manualmente. Logs, imagens e ambiente estão preservados em `evidencias_tcc2/WINDOWS_20261123_000748/`.
 
-O autor executou posteriormente as duas versões em Windows e relatou sete verificações manuais aprovadas em cada uma: movimento com A/D e setas, disparos repetidos com ESPAÇO, dez pontos por inimigo, vitória ao eliminar todos, derrota ao alcançar a linha inferior, reinício com ENTER e pontuação zerada e retorno ao menu com ESC. Esses resultados constam em `VALIDACAO_MANUAL.md` e são independentes da suíte automatizada. Ainda faltam versões exatas do ambiente, evidências gráficas, medição de FPS e testes de limites e fronteiras.
+O uso de IA na implementação e o fato de as versões terem sido construídas pelo mesmo processo continuam como limitações metodológicas, mesmo com todos os testes aprovados.
 
 ## 6. Métricas de código
 
@@ -44,9 +44,9 @@ A contagem foi realizada por `scripts/metricas_tcc.py`, que usa a árvore sintá
 | Código específico do jogo em Pygame direto (LOC) | 104 | 138 | 242 |
 | Redução do código específico (%) | 33,65% | 28,99% | 30,99% |
 
-A engine possui 463 LOC, enquanto os arquivos de dados comuns somam 64 LOC. Ao contabilizar o código da engine, a economia de linhas dentro de duas aplicações não compensa o custo inicial: infraestrutura e jogos com engine somam 630 LOC, contra 242 LOC das aplicações diretas. Com os dados comuns incluídos em ambos, os totais passam a 694 e 306 LOC, respectivamente.
+A engine original possui 463 LOC, e a correção C01 acrescentou duas linhas, chegando a **465 LOC**. Os arquivos de dados comuns somam 64 LOC. Incluindo a engine e o código dos dois jogos, a solução com engine soma **632 LOC**, contra 242 LOC dos jogos em Pygame direto. Com os dados comuns incluídos em ambas, os totais chegam a **696 e 306 LOC**, respectivamente. A economia no código específico não compensou o custo inicial nas duas aplicações analisadas.
 
-A comparação não permite afirmar que uma abordagem produz código de maior qualidade, que o desenvolvimento foi mais rápido ou que usuários aprenderiam melhor. Os valores descritos são provisórios até a execução documentada dos testes restantes com Pygame real e a revisão dos resultados; as verificações manuais já relatadas não equivalem à execução completa da suíte automatizada.
+A comparação não permite afirmar que uma abordagem produz código de maior qualidade, que o desenvolvimento foi mais rápido ou que usuários aprenderiam melhor. Os resultados se aplicam aos jogos e às condições verificadas; a aprovação da suíte automatizada não elimina os possíveis vieses metodológicos.
 
 ## 7. Reutilização e limitações
 
@@ -58,13 +58,10 @@ A reutilização da engine não significa que todas as regras dos dois jogos est
 
 O Claude auxiliou na definição e na conferência de compatibilidade da especificação inicial. A implementação das duas versões e a preparação de testes e métricas tiveram assistência do ChatGPT. As duas versões foram produzidas no mesmo contexto de assistência, em ordem Engine2D e depois Pygame direto, com uma especificação comum previamente registrada. Portanto, não é correto afirmar que foram implementadas em sessões independentes ou que a utilização da mesma IA garante imparcialidade.
 
-A assistência também foi utilizada para revisar o texto explicativo. A verificação efetiva das implementações, as decisões sobre o escopo e a responsabilidade pelos resultados permanecem com o autor, que deverá executar os testes reais e conferir o código antes da apresentação.
+A assistência também foi utilizada para revisar o texto explicativo. A verificação efetiva das implementações, as decisões sobre o escopo e a responsabilidade pelos resultados permanecem com o autor. O reteste com Pygame real e seus registros foram posteriormente encaminhados pelo autor.
 
-## 9. Próximas etapas
+## 9. Situação ao final da avaliação
 
-Registrar as versões de Python/Pygame do computador Windows e evidências das telas, executar a suíte automatizada com Pygame real, comparar as implementações quadro a quadro e revisar possíveis divergências de bordas de colisão. Depois, confirmar com o orientador o novo gênero do segundo jogo e atualizar a seção de resultados do TCC 2.
+A validação automatizada prevista foi registrada em 23/11/2026, com 142 testes aprovados. O registro complementar de 24/11/2026 documenta 4,858 minutos de verificação manual posterior ao desenvolvimento e nenhum erro observado naquela sessão. Não existem medições controladas do tempo histórico de implementação das duas versões, e isso não deve ser apresentado como se tivesse sido coletado. As capturas automáticas e a inspeção manual constituem evidências diferentes.
 
-
-## Atualização da validação — 23/11/2026
-
-O autor executou a coleta com **Pygame 2.6.1 e Python 3.11.0 no Windows**. A suíte original passou com 125/125 testes, os casos-limite com 16/16 e a regressão da C01 com 1/1; zero falhas, erros e ignorados. As capturas geradas automaticamente são cenas preparadas e devem ser diferenciadas das verificações manuais de jogabilidade. Consulte `ANDAMENTO_TCC2.md` e `RESULTADO_WINDOWS_20261123.md` para o relatório consolidado. Os resultados anteriores presentes neste arquivo permanecem como histórico, não como situação atual.
+Os arquivos detalhados de métricas, testes e capturas são materiais suplementares que permitem verificar os dados resumidos no TCC.
