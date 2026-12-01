@@ -31,16 +31,20 @@ def gerar(destino):
                 for cena in ("menu", "jogo", "gameover", "vitoria"):
                     if tipo == "engine":
                         app = m.criar_jogo()
-                        if jogo_nome == "defesa_espacial":
-                            app.mochila["pontos"] = 120 if cena == "vitoria" else 10
                         app.preparar(cena)
+                        if jogo_nome == "defesa_espacial":
+                            # A CenaDefesa reinicia os pontos em ao_entrar().
+                            # Definir o estado APOS preparar() evita diferencas artificiais.
+                            pontos = 120 if cena == "vitoria" else (10 if cena == "gameover" else 0)
+                            app.mochila["pontos"] = pontos
                         app.cena.desenhar(superficie)
                     else:
                         app = m.JogoDireto()
                         mudar = app.trocar_cena if jogo_nome == "labirinto" else app.mudar_cena
                         mudar(cena)
                         if jogo_nome == "defesa_espacial":
-                            app.pontos = 120 if cena == "vitoria" else 10
+                            pontos = 120 if cena == "vitoria" else (10 if cena == "gameover" else 0)
+                            app.pontos = pontos
                         app.desenhar(superficie)
                     nome = f"{jogo_nome}_{tipo}_{cena}.png"
                     pygame.image.save(superficie, str(destino / nome))
